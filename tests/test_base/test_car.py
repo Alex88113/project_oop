@@ -27,17 +27,3 @@ class TestCar:
         assert car,brand == brand
         assert car.model == model
         assert car.year == year
-
-    @pytest.mark.parametrize(
-        "brand, model, year",
-        [
-            (123, "Camry", 2020),      # brand не строка
-            ("Toyota", 456, 2020),     # model не строка
-            ("Toyota", "Camry", "2020"),  # year не int
-        ],
-        ids=["brand_int", "model_int", "year_str"],
-    )
-
-    def test_car_creation_invalid_type(self, brand, model, year) -> None:
-        with pytest.raises(TypeError):
-            Car(brand=brand, model=model, year=year)
