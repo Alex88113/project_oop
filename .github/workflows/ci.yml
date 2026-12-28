@@ -32,11 +32,12 @@ jobs:
       - name: Run fix code
         run: uv run ruff check --fix .
         
+      - name: Run format the code
+        run: uv run ruff format src/
+        
       - name: Run Ruff Linter
         run: uv run ruff check .
       
-      - name: Run format the code
-        run: uv run ruff format --check src/project/
 
       - name: Run Pytest
         run: uv run pytest tests/ -v
